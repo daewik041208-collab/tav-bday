@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday 💛</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+* {margin:0;padding:0;box-sizing:border-box;}
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe4ec, #fff3e0, #fff8f1);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-size: 42px;
+    margin-top: 40px;
+    color: #ff2e63;
+    opacity: 0;
+    animation: fadeIn 1.5s forwards;
+}
+@keyframes fadeIn { to {opacity:1;} }
+
+#typeText {
+    font-size: 50px;
+    font-family:'Franklin Gothic Medium','Arial Narrow',Arial,sans-serif;
+    margin: 10px auto 25px;
+    width: 90%;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid #ff2e63;
+    animation: typing 4s steps(40), blink .5s infinite step-end alternate;
+}
+#type {
+    font-size: 20px;
+    margin: 10px auto 25px;
+    width: 90%;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid #ff2e63;
+    animation: typing 4s steps(40), blink .5s infinite step-end alternate;
+}
+@keyframes typing { from {width: 0;} }
+@keyframes blink { 50% {border-color:transparent;} }
+
+.slider {
+    width: 100%;
+    overflow: hidden;
+    margin: 20px auto;
+}
+.slide-track {
+    display: flex;
+    width: calc(380px * 12);
+    animation: scroll 28s linear infinite;
+}
+@keyframes scroll {
+    from {transform:translateX(0);}
+    to {transform:translateX(calc(-380px * 6));}
+}
+.slide {
+    width: 380px;
+    flex-shrink: 0;
+    margin: 0 15px;
+}
+.slide img, .slide video {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+button {
+    margin: 30px auto;
+    padding: 12px 24px;
+    font-size: 20px;
+    border-radius: 30px;
+    background: #ff2e63;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: .2s;
+}
+button:hover {transform: scale(1.08);}
+
+#surprise {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg,#ffdde1,#fff3c4,#ffd7ba,#fff3cd);
+    display: none;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: column;
+    padding: 40px 20px;
+    text-align: center;
+    overflow-y: auto;
+}
+#surprise h2 {font-size: 32px;color:#e44364;margin-bottom:20px;}
+#surprise p {font-size:18px;width:90%;max-width:700px;line-height:1.55;}
+
+/* ✨ Back button styling */
+#backBtn {
+    margin-top: 25px;
+    padding: 10px 22px;
+    font-size: 18px;
+    border-radius: 25px;
+    background:#ff2e63;
+    color:white;
+    border:none;
+    cursor:pointer;
+    transition:0.2s;
+}
+#backBtn:hover {
+    transform:scale(1.08);
+}
+</style>
+</head>
+
+<body class="container-fluid">
+
+
+
+<h1 id="type">Happy Birthday TAVISHIII 😘🎂</h1>
+<div id="typeText">WELCOME TO TAVISHI'S SEVENTEENTH</div>
+
+<div class="slider">
+    <div class="slide-track">
+        <div class="slide"><img src="p1.jpeg"></div>
+        <div class="slide"><img src="p2.jpeg"></div>
+        <div class="slide"><img src="p3.jpeg"></div>
+        <div class="slide"><img src="p4.jpeg"></div>
+        <div class="slide"><img src="p5.jpeg"></div>
+        <div class="slide"><img src="p6.jpeg"></div>
+        <div class="slide"><img src="p7.jpeg"></div>
+    </div>
+</div>
+
+<button onclick="showSurprise()">🎁 Tap for a surprise 🎁</button>
+
+<div id="surprise">
+    <h2>🎉 You found the surprise! 🎉</h2>
+    <p id="note">
+       I don’t think I’ve ever said this properly, so I’m saying it now — thank you.
+        Not the casual thank you we throw around every day, but the kind that feels heavy, warm, and real.
+        Thank you for being you❤️❤️❤️<br><br>
+
+        Somewhere between random chats, late-night overthinking, pointless arguments, and stupid memes,
+        you became somebody I genuinely can’t imagine life without🥹🥹🥹🥹🥹
+        And it happened so quietly that I didn’t even notice it until it was already true.<br><br>
+
+        You’ve seen me when I was completely lost — when I didn’t know who to talk to,
+        or how to explain what was going on in my head — and you somehow made space for me anyway.
+        You made things lighter without even trying!!
+        You listened when I didn’t make sense!!!!!!!
+        You stayed when it would’ve been easier to walk away. And that’s rare.<br><br>
+
+        You’re the person I want to tell everything to — the big things that scare me
+        and the tiny things that shouldn’t matter but somehow do
+        And even if tomorrow turns weird or life gets busy, I want you to know this:<br><br>
+
+        I value you!!!<br>
+        I appreciate you!!!<br><br>
+        And I’m honestly so glad I get to exist in the same world as you.<br><br>
+
+        Happy Birthday Tavishi 💛
+    </p>
+
+    <!-- ✨ BACK BUTTON -->
+    <button id="backBtn" onclick="goBack()">↩️ Back</button>
+</div>
+
+<script>
+function showSurprise(){
+    document.getElementById('surprise').style.display='flex';
+    confetti();
+}
+
+function goBack(){
+    document.getElementById('surprise').style.display='none';
+    window.scrollTo(0,0);
+}
+
+function confetti(){
+    for(let i=0;i<70;i++){
+        let piece=document.createElement('div');
+        piece.style.position='fixed';
+        piece.style.left=Math.random()*100+'vw';
+        piece.style.top='-10px';
+        piece.style.width='8px';
+        piece.style.height='14px';
+        piece.style.background='hsl('+Math.random()*360+',100%,70%)';
+        piece.style.opacity=0.85;
+        piece.style.borderRadius='2px';
+        piece.style.transform='rotate('+Math.random()*360+'deg)';
+        piece.style.animation='drop 2.5s linear forwards';
+        document.body.appendChild(piece);
+        setTimeout(()=>piece.remove(),2500);
+    }
+}
+const style=document.createElement('style');
+style.innerHTML=`@keyframes drop {to{transform:translateY(110vh) rotate(720deg);opacity:0;}}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
